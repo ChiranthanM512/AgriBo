@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Agriculture Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="AgriBot Logo" style="width: 40px; height: 40px; border-radius: 8px;">
+                <span>AgriBot</span>
+            </div>
+            <nav class="nav-links">
+                <div class="nav-item active" onclick="switchSection('assistant', this)">
+                    <i class="fas fa-comment-dots"></i> Assistant
+                </div>
+                <div class="nav-item" onclick="switchSection('crop-guide', this)">
+                    <i class="fas fa-leaf"></i> Crop Guide
+                </div>
+                <div class="nav-item" onclick="switchSection('pest-control', this)">
+                    <i class="fas fa-bug"></i> Pest Control
+                </div>
+                <div class="nav-item" onclick="switchSection('soil-health', this)">
+                    <i class="fas fa-vial"></i> Soil Health
+                </div>
+            </nav>
+            <div class="offline-badge">
+                <i class="fas fa-wifi-slash"></i> Offline Mode Active
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div>
+                    <h1>Offline Agriculture Assistant</h1>
+                    <p>Harnessing Local LLM (Llama 3) for Farmers</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="dot"></span> Online
+                </div>
+            </header>
+
+            <!-- Container for Sections -->
+            <div id="sectionsContainer">
+                <!-- Assistant Section (Chat) -->
+                <div id="section-assistant" class="view-section active">
+                    <div class="chat-window" id="chatWindow">
+                        <!-- Welcome Message -->
+                        <div class="message bot-message">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="text">
+                                Welcome to your offline agriculture assistant! I am powered by <strong>Llama 3</strong> and I am here to help you with crops, pests, and fertilizers. How can I assist you today?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <div class="typing-indicator" id="typingIndicator">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            AgriBot is thinking...
+                        </div>
+                        <form id="chatForm">
+                            <input type="text" id="userInput" placeholder="Ask about crops, pests or fertilizers..." autocomplete="off">
+                            <button type="submit" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Placeholder Sections with Dynamic Loading -->
+                <div id="section-crop-guide" class="view-section">
+                    <div class="placeholder-content" id="content-crop-guide">
+                        <i class="fas fa-leaf"></i>
+                        <h2>Crop Guide</h2>
+                        <p>Generate a comprehensive seasonal crop guide using AI.</p>
+                        <div class="custom-input">
+                            <input type="text" id="input-crop-guide" placeholder="Enter Crop Name (e.g., Rice, Wheat, Tomato)...">
+                        </div>
+                        <button class="return-btn action-btn" onclick="loadGuide('crop-guide')">Generate AI Guide</button>
+                    </div>
+                    <div class="guide-content hidden" id="guide-crop-guide"></div>
+                </div>
+
+                <div id="section-pest-control" class="view-section">
+                    <div class="placeholder-content" id="content-pest-control">
+                        <i class="fas fa-bug"></i>
+                        <h2>Pest Control</h2>
+                        <p>Identify and manage common pests with AI-guided strategies.</p>
+                        <div class="custom-input">
+                            <input type="text" id="input-pest-control" placeholder="Enter Pest Name (e.g., Locusts, Aphids)...">
+                        </div>
+                        <button class="return-btn action-btn" onclick="loadGuide('pest-control')">Generate AI Guide</button>
+                    </div>
+                    <div class="guide-content hidden" id="guide-pest-control"></div>
+                </div>
+
+                <div id="section-soil-health" class="view-section">
+                    <div class="placeholder-content" id="content-soil-health">
+                        <i class="fas fa-vial"></i>
+                        <h2>Soil Health</h2>
+                        <p>A complete assessment of soil testing and enrichment via AI.</p>
+                        <div class="custom-input">
+                            <input type="text" id="input-soil-health" placeholder="Enter Soil Type (e.g., Sandy, Clay, Loam)...">
+                        </div>
+                        <button class="return-btn action-btn" onclick="loadGuide('soil-health')">Generate AI Guide</button>
+                    </div>
+                    <div class="guide-content hidden" id="guide-soil-health"></div>
+                </div>
+            </div>
+
+            <footer class="disclaimer">
+                <p>This system provides general guidance and should not replace agricultural experts.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
