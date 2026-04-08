@@ -8,7 +8,7 @@ CORS(app)
 
 # Ollama local API endpoint
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3"
+MODEL_NAME = "phi"
 
 @app.route('/')
 def home():
