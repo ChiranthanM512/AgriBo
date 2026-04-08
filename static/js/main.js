@@ -77,6 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetSection = document.getElementById(`section-${sectionId}`);
         if (targetSection) {
             targetSection.classList.add('active');
+            
+            // If switching to market prices, fetch them
+            if (sectionId === 'market-prices') {
+                fetchMarketPrices();
+            }
         }
 
         // Update sidebar active state
@@ -158,4 +163,52 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/(<li>.*<\/li>)/gms, '<ul>$1</ul>')
             .replace(/^/g, '<p>') + '</p>';
     }
+
+    // Market Price Logic
+    window.fetchMarketPrices = async function() {
+        const listDiv = document.getElementById('marketPricesList');
+        const refreshBtn = listDiv.querySelector('.action-btn');
+        
+        if (refreshBtn) refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+        try {
+            const response = await fetch('/get_prices');
+            const data = await response.json();
+
+            if (data.prices) {
+                let html = `<div class="price-timestamp">Last Updated: ${data.last_updated}</div>`;
+                html += `<table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Price</th>
+                            <th>Unit</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                
+                data.prices.forEach(item => {
+                    const trendIcon = item.trend === 'up' ? 'fa-arrow-trend-up' : 
+                                    (item.trend === 'down' ? 'fa-arrow-trend-down' : 'fa-minus');
+                    const trendClass = item.trend;
+                    
+                    html += `<tr>
+                        <td>${item.crop}</td>
+                        <td class="price-val">₹${item.price}</td>
+                        <td>${item.unit}</td>
+                        <td class="${trendClass}"><i class="fas ${trendIcon}"></i></td>
+                    </tr>`;
+                });
+
+                html += `</tbody></table>`;
+                html += `<button class="action-btn" onclick="fetchMarketPrices()">Update Prices</button>`;
+                listDiv.innerHTML = html;
+            }
+        } catch (error) {
+            console.error("Error fetching prices:", error);
+            listDiv.innerHTML = `<p>Error loading price data. Ensure backend is running.</p>
+                                <button class="action-btn" onclick="fetchMarketPrices()">Retry</button>`;
+        }
+    };
 });

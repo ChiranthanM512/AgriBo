@@ -29,6 +29,9 @@
                 <div class="nav-item" onclick="switchSection('soil-health', this)">
                     <i class="fas fa-vial"></i> Soil Health
                 </div>
+                <div class="nav-item" onclick="switchSection('market-prices', this)">
+                    <i class="fas fa-chart-line"></i> Market Prices
+                </div>
             </nav>
             <div class="offline-badge">
                 <i class="fas fa-wifi-slash"></i> Offline Mode Active
@@ -113,6 +116,19 @@
                         <button class="return-btn action-btn" onclick="loadGuide('soil-health')">Generate AI Guide</button>
                     </div>
                     <div class="guide-content hidden" id="guide-soil-health"></div>
+                </div>
+
+                <!-- Market Prices Section -->
+                <div id="section-market-prices" class="view-section">
+                    <div class="placeholder-content">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Live Market Prices</h2>
+                        <p>Locally updated agricultural market rates.</p>
+                        <div id="marketPricesList" class="market-list">
+                            <!-- Prices will be loaded here via JS -->
+                            <button class="action-btn" onclick="fetchMarketPrices()">Refresh Prices</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 

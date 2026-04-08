@@ -432,3 +432,58 @@ button[type="submit"]:hover {
     .chat-window { padding: 1rem; }
     .input-area { padding: 1rem; }
 }
+
+/* Market Price Styles */
+.market-list {
+    width: 100%;
+    max-width: 800px;
+    margin-top: 2rem;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.price-timestamp {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    text-align: right;
+    font-weight: 300;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.price-table th {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid var(--bg-color);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.price-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.price-val {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.up { color: #d32f2f; }
+.down { color: #388e3c; }
+.stable { color: #666; }
+
+.price-table tr:last-child td {
+    border-bottom: none;
+}
+
+.price-table tr:hover {
+    background: #f9fbf9;
+}

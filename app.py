@@ -2,6 +2,8 @@ from flask import Flask, request, jsonify, render_template
 import requests
 import json
 from flask_cors import CORS
+import os
+import json
 
 app = Flask(__name__)
 CORS(app)
@@ -9,6 +11,20 @@ CORS(app)
 # Ollama local API endpoint
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
 MODEL_NAME = "phi"
+
+def load_market_prices():
+    try:
+        path = os.path.join(os.path.dirname(__file__), 'data', 'market_prices.json')
+        if os.path.exists(path):
+            with open(path, 'r') as f:
+                data = json.load(f)
+                price_str = f"Current Market Prices (Updated: {data['last_updated']}):\n"
+                for item in data['prices']:
+                    price_str += f"- {item['crop']}: ₹{item['price']} per {item['unit']} ({item['trend']})\n"
+                return price_str
+        return "No market price data available."
+    except Exception as e:
+        return f"Error loading prices: {str(e)}"
 
 @app.route('/')
 def home():
@@ -21,8 +37,9 @@ def chat():
     if not user_input:
         return jsonify({"error": "No message provided"}), 400
 
-    # System prompt for agricultural expertise
-    system_prompt = "You are an expert Agriculture Assistant. Provide practical, clear, and scientific advice for farmers on crops, pests, and fertilizers. Keep responses helpful and empathetic. "
+    # Load market prices and add to system prompt
+    market_data = load_market_prices()
+    system_prompt = f"You are an expert Agriculture Assistant. Provide practical, clear, and scientific advice for farmers on crops, pests, and fertilizers. Keep responses helpful and empathetic. Use the following market data if asked about prices: {market_data}"
     full_prompt = system_prompt + user_input
 
     payload = {
@@ -70,6 +87,18 @@ def generate_guide():
         response.raise_for_status()
         result = response.json()
         return jsonify({"response": result.get("response", "No content generated.")})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/get_prices')
+def get_prices():
+    try:
+        path = os.path.join(os.path.dirname(__file__), 'data', 'market_prices.json')
+        if os.path.exists(path):
+            with open(path, 'r') as f:
+                data = json.load(f)
+                return jsonify(data)
+        return jsonify({"error": "Data file not found"}), 404
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

@@ -1,0 +1,36 @@
+{
+    "last_updated": "2026-04-08",
+    "market": "Local Mandi",
+    "prices": [
+        {
+            "crop": "Rice (Basmati)",
+            "price": "4,200",
+            "unit": "Quintal",
+            "trend": "up"
+        },
+        {
+            "crop": "Rice (Normal)",
+            "price": "2,800",
+            "unit": "Quintal",
+            "trend": "stable"
+        },
+        {
+            "crop": "Wheat",
+            "price": "2,450",
+            "unit": "Quintal",
+            "trend": "down"
+        },
+        {
+            "crop": "Tomato",
+            "price": "30",
+            "unit": "kg",
+            "trend": "up"
+        },
+        {
+            "crop": "Potato",
+            "price": "20",
+            "unit": "kg",
+            "trend": "stable"
+        }
+    ]
+}
